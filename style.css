@@ -2,23 +2,23 @@
    TEFA Ice Tube (versi Bootstrap) - style.css
 
    File ini dimuat SETELAH Bootstrap. Isinya hanya:
-   - warna tema dan penyesuaian variabel Bootstrap
-   - komponen Bootstrap yang diberi tampilan khas TEFA Ice Tube
-   - bagian yang tidak ada di Bootstrap (kubus es, bentuk es, langkah bernomor)
+- warna tema dan penyesuaian variabel Bootstrap
+- komponen Bootstrap yang diberi tampilan khas TEFA Ice Tube
+- bagian yang tidak ada di Bootstrap (kubus es, bentuk es, langkah bernomor)
 
    Daftar isi:
-   1. TEMA       : warna terang/gelap + variabel Bootstrap
-   2. BASE       : tipografi, header, navbar, tombol, kartu, form, tabel, toast
-   3. HOME       : hero, kubus es, ulasan, FAQ (accordion)
-   4. KATALOG    : filter, bentuk es, harga
-   5. CARA PESAN : langkah bernomor
-   6. KERANJANG  : baris item, jumlah, total
-   7. FOOTER
+1. TEMA       : warna terang/gelap + variabel Bootstrap
+2. BASE       : tipografi, header, navbar, tombol, kartu, form, tabel, toast
+3. HOME       : hero, kubus es, ulasan, FAQ (accordion), profil segmen
+4. KATALOG    : filter, bentuk es, harga
+5. CARA PESAN : langkah bernomor
+6. KERANJANG  : baris item, jumlah, total
+7. FOOTER
    ========================================================================== */
 
 
 /* ==========================================================================
-   1. TEMA
+1. TEMA
    ========================================================================== */
 
 /* Area aman (HP berponi) */
@@ -31,7 +31,7 @@
 :root,
 [data-bs-theme="light"] {
   --ink:  #0B3040;  /* teks utama */
-  --bg:   #F2FAFB;  /* latar halaman */
+  --bg:   #f0f3f4;  /* latar halaman */
   --card: #fff;     /* latar kartu */
   --ice:  #CDEBF1;  /* biru es muda */
   --gl:   #1F7F9C;  /* biru utama */
@@ -71,12 +71,26 @@
 
 
 /* ==========================================================================
-   2. BASE
+2. BASE
    ========================================================================== */
 
 /* ----- Elemen dasar ----- */
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+[data-bs-theme="light"] body {
+  background:
+    radial-gradient(at 0% 0%, #ffffff 0px, transparent 55%),
+    radial-gradient(at 100% 0%, #b29ee5 0px, transparent 50%),
+    radial-gradient(at 50% 100%, #e3f7f4 0px, transparent 55%),
+    linear-gradient(180deg, #1f96ad 0%, #f0eff2 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+[data-bs-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
 }
 
 h1, h2, h3 {
@@ -130,6 +144,21 @@ a {
   z-index: 1030;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+}
+
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(207, 227, 233, 0.7);
+}
+
+[data-bs-theme="dark"] .site-header {
+  background: rgba(8, 34, 45, 0.72);
+  border-bottom-color: rgba(29, 75, 94, 0.7);
 }
 
 .navbar {
@@ -311,7 +340,7 @@ a {
 
 
 /* ==========================================================================
-   3. HOME
+3. HOME
    ========================================================================== */
 
 /* ----- Hero ----- */
@@ -434,9 +463,219 @@ a {
   color: var(--mut);
 }
 
+/* ----- Eksplorasi Profil TEFA IceTube ----- */
+.segment-section .container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.segment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.seg-btn {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.seg-btn:hover {
+  background: var(--ice);
+  border-color: var(--gl);
+}
+
+.seg-btn.active {
+  background: var(--gl);
+  color: var(--bt);
+  border-color: var(--gl);
+}
+
+.large-segment-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.segment-panel {
+  display: none;
+}
+
+.segment-panel.active {
+  display: block;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-tag {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gl);
+  margin-bottom: 6px;
+}
+
+.segment-panel h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.segment-panel p {
+  color: var(--mut);
+  font-size: .95rem;
+  margin-bottom: 12px;
+}
+
+.sub-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mini-box {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+}
+
+.mini-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.mini-box span {
+  display: block;
+  font-size: .88rem;
+  color: var(--mut);
+}
+
+.vision-highlight {
+  background: var(--ice);
+  border-left: 4px solid var(--gl);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--ink);
+  font-style: italic;
+  margin: 14px 0;
+}
+
+.detail-box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--bg);
+}
+
+.detail-box h4 {
+  font-family: "Bricolage Grotesque", Figtree, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+}
+
+.detail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.detail-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: .92rem;
+  color: var(--mut);
+}
+
+.detail-list strong {
+  color: var(--ink);
+}
+
+.badge-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gl);
+  color: var(--bt);
+  font-weight: 700;
+  font-size: .82rem;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+
+.segment-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.seg-nav-btn {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+.seg-nav-btn:hover {
+  background: var(--ice);
+  border-color: var(--gl);
+}
+
+.seg-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.seg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.seg-dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--gl);
+}
+
 
 /* ==========================================================================
-   4. KATALOG
+4. KATALOG
    ========================================================================== */
 
 .search {
@@ -496,7 +735,7 @@ a {
 
 
 /* ==========================================================================
-   5. CARA PESAN
+5. CARA PESAN
    ========================================================================== */
 
 /* ----- Daftar langkah bernomor ----- */
@@ -532,7 +771,7 @@ ol.steps li::before {
 
 
 /* ==========================================================================
-   6. KERANJANG
+6. KERANJANG
    ========================================================================== */
 
 .cart-row .nm {
@@ -564,7 +803,7 @@ ol.steps li::before {
 
 
 /* ==========================================================================
-   7. FOOTER (selalu gelap, di mode terang maupun gelap)
+7. FOOTER (selalu gelap, di mode terang maupun gelap)
    ========================================================================== */
 
 .site-footer {
