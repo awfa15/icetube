@@ -31,7 +31,7 @@
 :root,
 [data-bs-theme="light"] {
   --ink:  #0B3040;  /* teks utama */
-  --bg:   #f0f3f4;  /* latar halaman */
+  --bg:   #ffffff;  /* latar halaman */
   --card: #fff;     /* latar kartu */
   --ice:  #CDEBF1;  /* biru es muda */
   --gl:   #1F7F9C;  /* biru utama */
@@ -79,17 +79,17 @@ html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
 }
 [data-bs-theme="light"] body {
+  /* putih dengan gradasi biru muda */
   background:
-    radial-gradient(at 0% 0%, #ffffff 0px, transparent 55%),
-    radial-gradient(at 100% 0%, #b29ee5 0px, transparent 50%),
-    radial-gradient(at 50% 100%, #e3f7f4 0px, transparent 55%),
-    linear-gradient(180deg, #1f96ad 0%, #f0eff2 100%);
+    radial-gradient(at 0% 0%, #d6eef6 0px, transparent 55%),
+    radial-gradient(at 100% 10%, #e3f3fa 0px, transparent 50%),
+    linear-gradient(180deg, #e4f4f9 0%, #ffffff 60%);
   background-attachment: fixed;
   min-height: 100vh;
 }
 
 [data-bs-theme="light"] .site-header {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
 }
 
@@ -150,7 +150,7 @@ a {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 1030;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(207, 227, 233, 0.7);
@@ -253,6 +253,10 @@ a {
   --bs-card-border-radius: 18px;
   --bs-card-inner-border-radius: 17px;
   --bs-card-color: var(--ink);
+}
+
+.card {
+  box-shadow: 0 2px 12px rgba(11, 48, 64, .07);
 }
 
 .card h3 {
@@ -728,6 +732,32 @@ a {
   box-shadow: none;
 }
 
+/* ----- Input jumlah pesanan di kartu produk ----- */
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-box .btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.1rem;
+}
+
+.qty-box input {
+  width: 70px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.sub-total {
+  font-size: .9rem;
+  color: var(--mut);
+}
+
 /* ----- Harga + tombol Tambah ----- */
 .buy strong {
   font: 800 1.3rem "Bricolage Grotesque", sans-serif;
@@ -810,26 +840,66 @@ ol.steps li::before {
   --ft-text: #a9cbd6;
   --ft-head: #E6F5F8;
   --ft-link: #7fc4d8;
-  background: #062028;
+  background: transparent;
   color: var(--ft-text);
-  border-top: 3px solid #1F7F9C;
-  margin-top: 48px;
+  margin-top: 24px;
+}
+
+/* isi footer: warna gelap tetap sama seperti sebelumnya */
+.footer-body {
+  background: #062028;
+}
+
+/* ----- Gelombang bergerak di atas footer ----- */
+.footer-waves {
+  position: relative;
+  height: 40px;
+  margin-bottom: -2px;
+  line-height: 0;
+}
+
+.footer-waves svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wave-parallax > use {
+  animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+.wave-parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+.wave-parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+.wave-parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+.wave-parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+@keyframes move-forever {
+  0%   { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
+}
+
+@media (min-width: 768px) {
+  .footer-waves { height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-parallax > use { animation: none; }
 }
 
 .footer-brand {
-  font: 800 1.5rem "Bricolage Grotesque", sans-serif;
+  font: 800 1.3rem "Bricolage Grotesque", sans-serif;
   color: var(--ft-head);
 }
 
 .footer-desc {
-  margin: 8px 0 16px;
-  max-width: 36ch;
-  font-size: .95rem;
+  margin: 4px 0 10px;
+  max-width: 44ch;
+  font-size: .88rem;
 }
 
 .footer-address {
-  font-size: .9rem;
-  line-height: 1.7;
+  font-size: .85rem;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -840,17 +910,17 @@ ol.steps li::before {
 .footer-title {
   font: 800 .95rem "Bricolage Grotesque", sans-serif;
   color: var(--ft-head);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .footer-links li {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .site-footer a {
   color: var(--ft-link);
   text-decoration: none;
-  font-size: .9rem;
+  font-size: .85rem;
 }
 
 .site-footer a:hover {
@@ -861,5 +931,48 @@ ol.steps li::before {
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, .12);
   color: #8fb3bf;
-  font-size: .8rem;
+  font-size: .75rem;
+}
+
+/* ----- Footer selalu menempel di dasar layar (tidak ada ruang putih di bawahnya) ----- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+body > .site-footer {
+  flex-shrink: 0;
+}
+
+
+/* ----- Jendela CO Langsung ----- */
+.modal-content {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--line);
+}
+
+.modal-title {
+  font: 800 1.4rem "Bricolage Grotesque", sans-serif;
+}
+
+[data-bs-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#co-list .cart-row:last-child {
+  border-bottom: 0 !important;
 }

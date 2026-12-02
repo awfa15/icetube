@@ -121,7 +121,7 @@
               <li><span class="badge-num">✓</span><div><strong>100% Air Filtrasi RO &amp; UV:</strong> Jernih seperti kristal, bebas kaporit, dan tidak meninggalkan aroma pada kopi atau teh.</div></li>
               <li><span class="badge-num">✓</span><div><strong>Kepadatan Tinggi (Slow-Melt):</strong> Dibekukan secara bertahap sehingga daya tahan dingin lebih lama di dalam gelas.</div></li>
               <li><span class="badge-num">✓</span><div><strong>Kemasan Food-Grade Tersegel:</strong> Plastik tebal higienis yang disegel rapat langsung dari corong mesin.</div></li>
-              <li><span class="badge-num">✓</span><div><strong>Jam Layanan &amp; Lokasi:</strong> Gedung TEFA Kampus, Jember — Buka Senin s/d Sabtu pukul 07.30 – 16.00 WIB.</div></li>
+              <li><span class="badge-num">✓</span><div><strong>Jam Layanan &amp; Lokasi:</strong> Gedung TEFA Kampus, Jember — Buka Senin s/d Sabtu pukul 08.00 – 16.00 WIB.</div></li>
             </ul>
           </div>
         </div>
@@ -142,7 +142,7 @@
             <h4>Ringkasan Layanan</h4>
             <ul class="detail-list">
               <li><span class="badge-num">1</span><div><strong>Pilihan Ukuran:</strong> 1 kg &amp; 3 kg (PO), serta 5 kg &amp; 10 kg (Ready Stock).</div></li>
-              <li><span class="badge-num">2</span><div><strong>Gratis Ongkir:</strong> Berlaku untuk pemesanan mulai 20 kg di area layanan.</div></li>
+              <li><span class="badge-num">2</span><div><strong>Gratis Ongkir:</strong> Berlaku untuk pemesanan mulai 25 kg di area layanan.</div></li>
               <li><span class="badge-num">3</span><div><strong>Pembayaran Mudah:</strong> Bisa tunai, transfer, atau QRIS saat pesanan tiba.</div></li>
             </ul>
           </div>
@@ -170,11 +170,9 @@
     <input class="form-control rounded-pill search mb-3" id="q" type="search" placeholder="Cari kemasan, misalnya 5 kg atau 10 kg" aria-label="Cari kemasan es kristal tabung">
     <div class="filters d-flex flex-wrap gap-2 mb-4" id="filters" role="group" aria-label="Filter ukuran es kristal tabung"></div>
     <!-- Kartu produk diisi oleh script.js -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="grid"></div>
+    <div class="row row-cols-1 row-cols-sm-2 g-3" id="grid"></div>
   </div>
 </section>
-
-<!-- ===== HALAMAN CARA PESAN ===== -->
 <!-- ===== HALAMAN CARA PESAN ===== -->
 <section id="pesan" hidden>
   <div class="sec">
@@ -245,28 +243,75 @@
 
 </main>
 
+<!-- ===== JENDELA CO LANGSUNG (muncul seperti keranjang, terpisah dari keranjang utama) ===== -->
+<div class="modal fade" id="coModal" tabindex="-1" aria-labelledby="coTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="coTitle">CO Langsung</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <div id="co-list"></div>
+        <div id="co-addbox" class="mt-3">
+          <div class="small text-mut mb-2">Tambah produk lain</div>
+          <div id="co-add" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <small class="text-warning d-block mt-3" id="co-ponote" hidden>*Ukuran yang bertanda PO (1 kg dan 3 kg) harus PO dulu, admin akan mengonfirmasi lewat WhatsApp.</small>
+        <div class="total d-flex justify-content-between py-3"><span>Total</span><span id="co-total">Rp0</span></div>
+        <div class="d-grid gap-2">
+          <input class="form-control rounded-3" id="co-nm" placeholder="Nama" aria-label="Nama">
+          <input class="form-control rounded-3" id="co-ad" placeholder="Alamat antar" aria-label="Alamat antar">
+          <input class="form-control rounded-3" id="co-nt" placeholder="Catatan, misalnya jam antar" aria-label="Catatan">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-primary rounded-pill w-100" id="co-send" target="_blank" rel="noopener" href="#">Kirim pesanan via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== FOOTER: alamat dan tautan ke halaman lain ===== -->
 <footer class="site-footer">
+  <!-- Gelombang bergerak di atas footer -->
+  <div class="footer-waves" aria-hidden="true">
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/>
+      </defs>
+      <g class="wave-parallax">
+        <use href="#gentle-wave" x="48" y="0" fill="rgba(31,127,156,0.7)"/>
+        <use href="#gentle-wave" x="48" y="3" fill="rgba(31,127,156,0.5)"/>
+        <use href="#gentle-wave" x="48" y="5" fill="rgba(31,127,156,0.3)"/>
+        <use href="#gentle-wave" x="48" y="7" fill="#062028"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-body">
   <div class="container">
-    <div class="row g-4 py-5">
+    <div class="row g-3 py-4">
 
-      <!-- Kolom 1: identitas + alamat -->
-      <div class="col-lg-6">
+      <!-- Kolom kiri: identitas + deskripsi TEFA -->
+      <div class="col-lg-5">
         <div class="footer-brand">TEFA Ice Tube</div>
-        <p class="footer-desc">Es kristal tabung bersih dan berkualitas untuk warung, kafe, catering, dan acara.</p>
+        <p class="footer-desc">Unit Teaching Factory (TEFA) Politeknik Negeri Jember yang memproduksi es kristal tabung dari air filtrasi RO &amp; UV, sekaligus wahana praktik mahasiswa di bidang produksi pangan. Melayani warung, kafe, catering, dan acara.</p>
+      </div>
+
+      <!-- Kolom tengah: lokasi dan operasional -->
+      <div class="col-sm-7 col-lg-4">
+        <div class="footer-title">Lokasi &amp; Operasional</div>
         <address class="footer-address">
-          <strong>Alamat</strong><br>
-          Polteknik Negeri Jember, Jl. Mastrip, Krajan Timur,<br>
-          Kecamatan Sumbersari, Kabupaten Jember, Jawa Timur 68121<br>
-          Buka setiap senin - jumat, 08.00 – 16.00<br>
-          WhatsApp: <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0851-7891-2674</a>
+          Politeknik Negeri Jember, Jl. Mastrip, Krajan Timur, Sumbersari, Jember, Jawa Timur 68121<br>
+          Buka Senin – Jumat, 08.00 – 16.00 WIB<br>
+          WhatsApp: <a href="https://wa.me/6285178912674" target="_blank" rel="noopener">0851-7891-2674</a>
         </address>
       </div>
 
-      <!-- Kolom 2: tautan layanan -->
-      <div class="col-6 col-lg-3">
+      <!-- Kolom kanan (pojok): layanan -->
+      <div class="col-sm-5 col-lg-3 ms-lg-auto">
         <div class="footer-title">Layanan</div>
         <ul class="list-unstyled footer-links">
           <li><a href="#katalog" data-go="katalog">Katalog &amp; Harga</a></li>
@@ -274,19 +319,11 @@
           <li><a href="#keranjang" data-go="keranjang">Keranjang</a></li>
         </ul>
       </div>
-
-      <!-- Kolom 3: tautan bantuan -->
-      <div class="col-6 col-lg-3">
-        <div class="footer-title">Bantuan</div>
-        <ul class="list-unstyled footer-links">
-    
-          <li><a href="#pesan" data-go="pesan">Kontak</a></li>
-        </ul>
-      </div>
     </div>
-    <div class="footer-bottom text-center py-3">
+    <div class="footer-bottom text-center py-2">
       &copy; 2024 TEFA Ice Tube. All rights reserved.
     </div>
+  </div>
   </div>
 </footer> 
 <script>
